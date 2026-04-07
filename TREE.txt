@@ -1,0 +1,120 @@
+starter/
+├─ .dockerignore
+├─ .editorconfig
+├─ .env
+├─ .gitignore
+├─ .prettierrc
+├─ docker-compose.yml
+├─ Dockerfile
+├─ env.example
+├─ eslint.config.mjs
+├─ nest-cli.json
+├─ package-lock.json
+├─ package.json
+├─ README.md
+├─ tsconfig.build.json
+├─ tsconfig.json
+├─ src/
+│  ├─ app.module.ts
+│  ├─ main.ts
+│  ├─ core/
+│  │  ├─ config/
+│  │  │  ├─ app.config.ts
+│  │  │  ├─ database.config.ts
+│  │  │  ├─ index.ts
+│  │  │  └─ jwt.config.ts
+│  │  ├─ constants/
+│  │  │  ├─ error-messages.constant.ts
+│  │  │  ├─ index.ts
+│  │  │  ├─ roles.constant.ts
+│  │  │  └─ success-messages.constant.ts
+│  │  ├─ database/
+│  │  │  └─ database.module.ts
+│  │  ├─ decorators/
+│  │  │  ├─ current-user.decorator.ts
+│  │  │  ├─ index.ts
+│  │  │  ├─ public.decorator.ts
+│  │  │  └─ roles.decorator.ts
+│  │  ├─ filters/
+│  │  │  ├─ all-exceptions.filter.ts
+│  │  │  ├─ http-exception.filter.ts
+│  │  │  └─ index.ts
+│  │  ├─ guards/
+│  │  │  ├─ index.ts
+│  │  │  ├─ jwt-auth.guard.ts
+│  │  │  └─ roles.guard.ts
+│  │  └─ interceptors/
+│  │     ├─ index.ts
+│  │     ├─ logging.interceptor.ts
+│  │     ├─ response.interceptor.ts
+│  │     └─ timeout.interceptor.ts
+│  ├─ modules/
+│  │  ├─ auth/
+│  │  │  ├─ auth.module.ts
+│  │  │  ├─ controllers/
+│  │  │  │  └─ auth.controller.ts
+│  │  │  ├─ dto/
+│  │  │  │  ├─ confirm-restore-otp.dto.ts
+│  │  │  │  ├─ forgot-password.dto.ts
+│  │  │  │  ├─ index.ts
+│  │  │  │  ├─ login.dto.ts
+│  │  │  │  ├─ refresh-token.dto.ts
+│  │  │  │  ├─ register.dto.ts
+│  │  │  │  ├─ request-restore-otp.dto.ts
+│  │  │  │  ├─ reset-password.dto.ts
+│  │  │  │  └─ verify-otp.dto.ts
+│  │  │  ├─ schemas/
+│  │  │  │  ├─ logout.schema.ts
+│  │  │  │  └─ pending-registration.schema.ts
+│  │  │  ├─ services/
+│  │  │  │  ├─ auth.service.ts
+│  │  │  │  └─ otp.service.ts
+│  │  │  └─ strategies/
+│  │  │     └─ jwt.strategy.ts
+│  │  ├─ health/
+│  │  │  ├─ health.controller.ts
+│  │  │  └─ health.module.ts
+│  │  ├─ users/
+│  │  │  ├─ users.module.ts
+│  │  │  ├─ controllers/
+│  │  │  │  └─ users.controller.ts
+│  │  │  ├─ dto/
+│  │  │  │  ├─ create-user.dto.ts
+│  │  │  │  ├─ index.ts
+│  │  │  │  └─ update-user.dto.ts
+│  │  │  ├─ interfaces/
+│  │  │  │  ├─ index.ts
+│  │  │  │  └─ user.interface.ts
+│  │  │  ├─ schemas/
+│  │  │  │  └─ user.schema.ts
+│  │  │  └─ services/
+│  │  │     └─ users.service.ts
+│  │  └─ whatsapp/
+│  │     ├─ whatsapp.module.ts
+│  │     ├─ controllers/
+│  │     │  └─ whatsapp.controller.ts
+│  │     └─ services/
+│  │        └─ whatsapp-web.service.ts
+│  ├─ shared/
+│  │  ├─ dtos/
+│  │  │  └─ pagination.dto.ts
+│  │  ├─ interfaces/
+│  │  │  ├─ index.ts
+│  │  │  ├─ jwt-payload.interface.ts
+│  │  │  └─ response.interface.ts
+│  │  └─ utils/
+│  │     ├─ index.ts
+│  │     ├─ otp.util.ts
+│  │     ├─ password.util.ts
+│  │     ├─ sanitize.util.ts
+│  │     ├─ token.util.ts
+│  │     └─ validator.util.ts
+│  └─ swagger/
+│     └─ swagger.config.ts
+├─ test/
+│  ├─ app.e2e-spec.ts
+│  └─ jest-e2e.json
+└─ views/
+   └─ qr.ejs
+
+Excluded (generated/heavy): node_modules/, dist/, session/, .wwebjs_cache/

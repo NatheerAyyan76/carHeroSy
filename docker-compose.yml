@@ -1,0 +1,63 @@
+# ============================================
+# CarHero Backend API - Docker Compose
+# ============================================
+
+version: '3.8'
+
+services:
+  # Backend API
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: carhero-api
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      - NODE_ENV=${NODE_ENV:-production}
+      - PORT=${PORT:-3000}
+      - DATABASE_URI=${DATABASE_URI}
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-15m}
+      - JWT_REFRESH_EXPIRES_IN=${JWT_REFRESH_EXPIRES_IN:-7d}
+      - CORS_ORIGIN=${CORS_ORIGIN}
+      - WHATSAPP_API_PASSWORD=${WHATSAPP_API_PASSWORD}
+    env_file:
+      - .env
+    volumes:
+      # WhatsApp session data
+      - ./session:/app/session
+      - ./.wwebjs_cache:/app/.wwebjs_cache
+    restart: unless-stopped
+    networks:
+      - carhero-network
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/v1/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # MongoDB (Optional - if you want to run MongoDB locally)
+  # mongodb:
+  #   image: mongo:7
+  #   container_name: carhero-mongodb
+  #   ports:
+  #     - "27017:27017"
+  #   environment:
+  #     - MONGO_INITDB_ROOT_USERNAME=${MONGO_ROOT_USERNAME:-admin}
+  #     - MONGO_INITDB_ROOT_PASSWORD=${MONGO_ROOT_PASSWORD:-password}
+  #   volumes:
+  #     - mongodb_data:/data/db
+  #   networks:
+  #     - carhero-network
+  #   restart: unless-stopped
+
+networks:
+  carhero-network:
+    driver: bridge
+
+# volumes:
+#   mongodb_data:
+
